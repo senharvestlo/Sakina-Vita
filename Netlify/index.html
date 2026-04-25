@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAKINA VITA — Compléments Naturels Premium</title>
+    <meta name="description" content="SAKINA VITA — Compléments alimentaires naturels certifiés. Tisanes premium pour le bien-être, le sommeil et la vitalité. Par Dr. Lo, médecin fondateur.">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Burger Menu Navigation -->
+    <nav class="burger-nav">
+        <button class="burger-btn" id="burger-btn" aria-label="Menu">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </button>
+        <div class="burger-menu" id="burger-menu">
+            <div class="burger-menu-overlay" id="burger-overlay"></div>
+            <div class="burger-menu-panel">
+                <div class="burger-menu-header">
+                    <span class="burger-menu-brand">SAKINA VITA</span>
+                    <button class="burger-close" id="burger-close" aria-label="Fermer">&times;</button>
+                </div>
+                <ul class="burger-menu-links">
+                    <li><a href="/" class="burger-link burger-link-active">
+                        <span class="burger-link-icon">🏠</span>
+                        Accueil
+                    </a></li>
+                    <li><a href="?product=CALM" class="burger-link" id="nav-calm">
+                        <span class="burger-link-icon">🌿</span>
+                        Page CALM
+                    </a></li>
+                    <li><a href="?product=VITAL" class="burger-link" id="nav-vital">
+                        <span class="burger-link-icon">⚡</span>
+                        Page VITAL
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 8C40 8 25 20 20 35C15 50 25 65 40 72C55 65 65 50 60 35C55 20 40 8 40 8Z" fill="currentColor" opacity="0.15"/>
+                    <path d="M40 12C40 12 28 22 24 35C20 48 28 60 40 66C52 60 60 48 56 35C52 22 40 12 40 12Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M40 20C40 20 33 28 30 37C27 46 33 54 40 58" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                    <path d="M40 20C40 20 47 28 50 37C53 46 47 54 40 58" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                    <path d="M40 18V60" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+                    <path d="M30 5C35 10 38 15 40 20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <h1 class="brand-name">SAKINA VITA</h1>
+            </div>
+            <p class="brand-tagline" id="tagline">Sagesse Ancienne. Science Moderne.</p>
+            <p class="brand-subtitle" id="subtitle">Compléments naturels certifiés — Par Dr. Lo, médecin fondateur</p>
+        </div>
+    </header>
+
+    <!-- Product Detection Section -->
+    <section id="product-section" class="product-section">
+        <div class="container">
+            <div class="product-badge" id="product-badge">
+                <span class="badge-label" id="badge-label">Votre Produit</span>
+            </div>
+            <h2 class="product-name" id="product-name">SAKINA VITA</h2>
+            <p class="product-description" id="product-description">
+                Sélectionnez votre produit ci-dessous ou scannez le QR code sur votre boîte.
+            </p>
+        </div>
+    </section>
+
+    <!-- Product Selection (when no QR param) -->
+    <section id="product-selection" class="product-selection">
+        <div class="container">
+            <div class="product-cards">
+                <a href="?product=CALM" class="product-card card-calm">
+                    <div class="card-tin-logo">
+                        <svg class="tin-icon tin-calm" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="20" width="60" height="70" rx="6" fill="#2c6e6a" opacity="0.15" stroke="#2c6e6a" stroke-width="2"/>
+                            <rect x="10" y="20" width="60" height="16" rx="4" fill="#2c6e6a" opacity="0.25"/>
+                            <ellipse cx="40" cy="20" rx="30" ry="6" fill="#2c6e6a" opacity="0.2" stroke="#2c6e6a" stroke-width="1.5"/>
+                            <rect x="14" y="12" width="52" height="10" rx="3" fill="#2c6e6a" opacity="0.3" stroke="#2c6e6a" stroke-width="1"/>
+                            <ellipse cx="40" cy="12" rx="26" ry="5" fill="#e8f4f3" stroke="#2c6e6a" stroke-width="1.5"/>
+                            <text x="40" y="58" text-anchor="middle" font-family="'Playfair Display', serif" font-size="8" font-weight="700" fill="#2c6e6a" letter-spacing="1">SAKINA</text>
+                            <text x="40" y="68" text-anchor="middle" font-family="'Playfair Display', serif" font-size="7" fill="#2c6e6a" letter-spacing="0.5">VITA</text>
+                            <text x="40" y="80" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6" font-weight="600" fill="#2c6e6a" letter-spacing="2">CALM</text>
+                            <path d="M33 46C36 42 38 44 40 42C42 44 44 42 47 46" stroke="#2c6e6a" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <h3>CALM</h3>
+                    <p>Tisane Sérénité</p>
+                    <span class="card-subtitle">Sommeil & Anti-Stress</span>
+                </a>
+                <a href="?product=VITAL" class="product-card card-vital">
+                    <div class="card-tin-logo">
+                        <svg class="tin-icon tin-vital" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="20" width="60" height="70" rx="6" fill="#c8a45c" opacity="0.15" stroke="#c8a45c" stroke-width="2"/>
+                            <rect x="10" y="20" width="60" height="16" rx="4" fill="#c8a45c" opacity="0.25"/>
+                            <ellipse cx="40" cy="20" rx="30" ry="6" fill="#c8a45c" opacity="0.2" stroke="#c8a45c" stroke-width="1.5"/>
+                            <rect x="14" y="12" width="52" height="10" rx="3" fill="#c8a45c" opacity="0.3" stroke="#c8a45c" stroke-width="1"/>
+                            <ellipse cx="40" cy="12" rx="26" ry="5" fill="#2a2015" stroke="#c8a45c" stroke-width="1.5"/>
+                            <text x="40" y="58" text-anchor="middle" font-family="'Playfair Display', serif" font-size="8" font-weight="700" fill="#c8a45c" letter-spacing="1">SAKINA</text>
+                            <text x="40" y="68" text-anchor="middle" font-family="'Playfair Display', serif" font-size="7" fill="#c8a45c" letter-spacing="0.5">VITA</text>
+                            <text x="40" y="80" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6" font-weight="600" fill="#c8a45c" letter-spacing="2">VITAL</text>
+                            <path d="M36 44L40 40L44 44" stroke="#c8a45c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M38 46L40 42L42 46" stroke="#c8a45c" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <h3>VITAL</h3>
+                    <p>Tisane Vitalité</p>
+                    <span class="card-subtitle">Énergie & Force</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Dr. Lo Section -->
+    <section id="video-section" class="video-section hidden">
+        <div class="container">
+            <div class="video-wrapper">
+                <div class="video-placeholder" id="video-placeholder">
+                    <div class="play-button">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="19,14 36,24 19,34" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p class="video-label">Dr. Lo — Médecin Fondateur</p>
+                    <p class="video-sublabel" id="video-sublabel">Découvrez pourquoi j'ai créé SAKINA VITA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Action Buttons -->
+    <section id="actions-section" class="actions-section hidden">
+        <div class="container">
+            <h2 class="section-title">Que souhaitez-vous faire ?</h2>
+            <div class="action-buttons">
+                <a href="#cinetique" class="action-btn btn-cure" id="btn-cinetique">
+                    <span class="btn-icon">📈</span>
+                    <span class="btn-text">
+                        <strong>Cinétique du Produit</strong>
+                        <small>Découvrez les effets étape par étape</small>
+                    </span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#commander" class="action-btn btn-order" id="btn-order">
+                    <span class="btn-icon">🛒</span>
+                    <span class="btn-text">
+                        <strong>Commander</strong>
+                        <small id="order-subtitle">Livraison Dakar J+1</small>
+                    </span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#consulter" class="action-btn btn-consult" id="btn-consult">
+                    <span class="btn-icon">👨‍⚕️</span>
+                    <span class="btn-text">
+                        <strong>Consulter un Médecin</strong>
+                        <small>Téléconsultation avec Dr. Lo — HEALTH-E</small>
+                    </span>
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Benefits -->
+    <section id="benefits-section" class="benefits-section hidden">
+        <div class="container">
+            <h2 class="section-title" id="benefits-title">Bienfaits</h2>
+            <div class="benefits-grid" id="benefits-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinétique Produit — Effets dans le temps -->
+    <section id="cinetique-section" class="cinetique-section hidden">
+        <div class="container">
+            <h2 class="section-title" id="cinetique-title">Cinétique du Produit</h2>
+            <p class="cinetique-subtitle" id="cinetique-subtitle">Comment les effets se manifestent au fil du temps</p>
+
+            <div class="cinetique-intro" id="cinetique-intro">
+                <p>Nos compléments agissent progressivement pour un résultat durable. Voici ce que vous pouvez observer :</p>
+            </div>
+
+            <div class="cinetique-timeline" id="cinetique-timeline">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="cinetique-note" id="cinetique-note">
+                <p>⚕️ <strong>Avis médical :</strong> Les résultats peuvent varier selon les individus. Consultez Dr. Lo pour un suivi personnalisé.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order-section" class="order-section hidden">
+        <div class="container">
+            <h2 class="section-title">Commander</h2>
+            <div class="pricing-cards" id="pricing-cards">
+                <!-- Populated by JS -->
+            </div>
+            <div class="payment-methods">
+                <p class="payment-title">Moyens de paiement</p>
+                <div class="payment-icons">
+                    <span class="payment-badge">Wave</span>
+                    <span class="payment-badge">Orange Money</span>
+                    <span class="payment-badge">Carte Bancaire</span>
+                </div>
+            </div>
+            <div class="delivery-info">
+                <p>🚚 Dakar : Livraison J+1 | Régions : J+3 (+500 FCFA)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation HEALTH-E Section -->
+    <section id="consult-section" class="consult-section hidden">
+        <div class="container">
+            <h2 class="section-title">Consulter un Médecin</h2>
+            <div class="consult-card">
+                <div class="doctor-info">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div>
+                        <h3>Dr. Lo</h3>
+                        <p>Médecin Fondateur — HEALTH-E Teleconsulting</p>
+                    </div>
+                </div>
+                <p class="consult-desc">Prenez rendez-vous directement avec Dr. Lo ou son équipe pour un suivi médical personnalisé.</p>
+
+                <a href="https://wa.me/+221710596486?text=Bonjour%20Dr.%20Lo%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20consultation.%20Produit%20%3A%20SAKINA%20VITA"
+                   class="cta-button consult-btn" id="consult-submit" target="_blank">
+                    Prendre Rendez-vous via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="certifications-section">
+        <div class="container">
+            <h2 class="section-title">Certifications Qualité</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <div class="cert-icon">☪️</div>
+                    <span>Halal</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🏛️</div>
+                    <span>FDA</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">✅</div>
+                    <span>HACCP</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🍁</div>
+                    <span>Santé Canada (PSN)</span>
+                </div>
+            </div>
+            <p class="cert-note">Classé comme Produit de Santé Naturel par Santé Canada</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials-section" class="testimonials-section hidden">
+        <div class="container">
+            <h2 class="section-title">Témoignages</h2>
+            <div class="testimonial-slider" id="testimonial-slider">
+                <!-- Populated by JS based on product -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">
+                <h3>SAKINA VITA</h3>
+                <p>Par SenHarvest × HEALTH-E Teleconsulting</p>
+            </div>
+            <div class="footer-links">
+                <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                <a href="conditions-utilisation.html">Conditions d'utilisation</a>
+            </div>
+            <div class="footer-contact">
+                <a href="https://wa.me/+221710596486" class="whatsapp-float" target="_blank">
+                    💬 Nous contacter sur WhatsApp
+                </a>
+            </div>
+            <p class="footer-copy">&copy; 2026 SenHarvest. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+221710596486" class="wa-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>
