@@ -1,9 +1,10 @@
 /* ========================================
-   SAKINA VITA — App Logic v3
-   Burger Menu, Cinetique Cards, No Subscription
+   SAKINA VITA — App Logic v4
+   Gélules · prix 2026 · précautions
    ======================================== */
 
-const WA_NUMBER = '221710596486';
+const WA_NUMBER = '221710596486';      // contact général / consultation Dr. Lo
+const WA_ORDER  = '221776340064';      // commandes (WhatsApp) — le paiement en ligne viendra plus tard
 
 /* Auto-init — script is at bottom of body so DOM is ready */
 (function init() {
@@ -51,7 +52,7 @@ function initBurgerMenu() {
 /* ========== PRODUCT PAGE ========== */
 function initProductPage(product) {
     const isCalm = product === 'CALM';
-    document.body.classList.add(isCalm ? 'theme-calm' : 'theme-vital');
+    document.body.classList.add(isCalm ? 'theme-calm' : 'theme-vital', 'product-page');
 
     // Hide home sections, show product sections
     hide('product-selection');
@@ -61,7 +62,8 @@ function initProductPage(product) {
     show('cinetique-section');
     show('order-section');
     show('consult-section');
-    show('testimonials-section');
+    // Témoignages masqués : aucun avis client réel avant la première vente
+    // show('testimonials-section');
 
     // Hero
     document.getElementById('tagline').textContent = isCalm
@@ -79,8 +81,8 @@ function initProductPage(product) {
     document.getElementById('badge-label').textContent = product;
     document.getElementById('product-name').textContent = isCalm ? 'CALM' : 'VITAL';
     document.getElementById('product-description').textContent = isCalm
-        ? 'Mélange synergique de 4 plantes : Millepertuis (45%), Mélisse (25%), Lavande (15%) et Camomille (15%). Agit sur l\'humeur, l\'anxiété et le sommeil.'
-        : 'Formule premium de vitalité masculine : Ashwagandha, Maca, Tongkat Ali 200:1, Gingembre et Zinc. 5 traditions médicinales, 1 formule puissante.';
+        ? 'Gélules : mélange synergique de 4 plantes — Millepertuis (45%), Mélisse (25%), Lavande (15%) et Camomille (15%). Aide à favoriser l\'équilibre de l\'humeur, la détente et le sommeil.'
+        : 'Gélules de vitalité masculine : Ashwagandha, Maca, Tongkat Ali 200:1, Gingembre et Zinc. 5 traditions médicinales, 1 formule puissante.';
 
     // Video
     document.getElementById('video-sublabel').textContent = isCalm
@@ -90,7 +92,7 @@ function initProductPage(product) {
     // Cinetique titles
     document.getElementById('cinetique-title').textContent = isCalm
         ? 'Cinétique CALM — Progression sur 6 Semaines'
-        : 'Cinétique VITAL — Progression sur 45 Jours';
+        : 'Cinétique VITAL — Progression sur 50 Jours';
     document.getElementById('cinetique-subtitle').textContent = isCalm
         ? 'Les actifs naturels agissent par accumulation progressive'
         : 'Chaque ingrédient s\'active à son rythme pour un résultat optimal';
@@ -98,7 +100,9 @@ function initProductPage(product) {
     populateBenefits(product);
     populateCinetique(product);
     populatePricing(product);
+    populatePrecautions(product);
     populateTestimonials(product);
+    renderOrderBar(product);
 }
 
 /* ========== BENEFITS ========== */
@@ -107,9 +111,9 @@ function populateBenefits(product) {
     document.getElementById('benefits-title').textContent = product === 'CALM' ? 'Bienfaits CALM' : 'Bienfaits VITAL';
 
     const benefits = product === 'CALM' ? [
-        { icon: '🌙', title: 'Sommeil Réparateur', desc: 'Améliore la latence d\'endormissement et la qualité du sommeil profond' },
+        { icon: '🌙', title: 'Sommeil Réparateur', desc: 'Aide à l\'endormissement et à un sommeil de qualité' },
         { icon: '🧘', title: 'Anti-Stress', desc: 'Réduit la nervosité et les manifestations physiques du stress' },
-        { icon: '💚', title: 'Équilibre Humeur', desc: 'Efficacité comparable aux ISRS pour troubles légers, sans effets secondaires' },
+        { icon: '💚', title: 'Équilibre Humeur', desc: 'Aide à favoriser un équilibre sain de l\'humeur' },
         { icon: '🍃', title: '4 Plantes Actives', desc: 'Millepertuis, Mélisse, Lavande & Camomille en synergie' },
     ] : [
         { icon: '⚡', title: 'Endurance & Force', desc: 'Ashwagandha : -27% cortisol, améliore VO2max et récupération' },
@@ -186,7 +190,7 @@ function populateCinetique(product) {
         renderCinetique(timeline, phases);
 
     } else {
-        intro.innerHTML = '<p>VITAL agit par <strong>accumulation progressive</strong>. Chaque ingrédient s\'active à son rythme pour un résultat optimal en <strong>45 jours</strong> (1 boîte).</p>';
+        intro.innerHTML = '<p>VITAL agit par <strong>accumulation progressive</strong>. Chaque ingrédient s\'active à son rythme pour un résultat optimal en <strong>50 jours</strong> (1 bouteille).</p>';
 
         const phases = [
             {
@@ -235,7 +239,7 @@ function populateCinetique(product) {
                 ]
             },
             {
-                phase: 'Jour 45', title: 'Résultats Durables', icon: '🏆', pct: '100%', pctClass: 'pct-full',
+                phase: 'Jour 50', title: 'Résultats Durables', icon: '🏆', pct: '100%', pctClass: 'pct-full',
                 color: 'color-trophy', ingredient: 'SYNERGIE COMPLÈTE', nodeNum: '✓', isFinal: true,
                 effects: [
                     'Plein effet — tous les actifs combinés',
@@ -272,38 +276,76 @@ function renderCinetique(timeline, phases) {
 }
 
 /* ========== PRICING (no subscription) ========== */
+const PRICES = { CALM: 15000, VITAL: 20000, DUO: 32500 };
+const DUO_FULL = PRICES.CALM + PRICES.VITAL;
+const fcfa = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+
 function populatePricing(product) {
     const container = document.getElementById('pricing-cards');
     const isCalm = product === 'CALM';
-    const price = isCalm ? '12 900' : '14 900';
+    const price = fcfa(PRICES[product]);
 
     container.innerHTML = `
         <div class="price-card recommended">
-            <div class="price-name">${isCalm ? 'CALM — Boîte Métal Blanche' : 'VITAL — Boîte Métal Noire'}</div>
-            <div class="price-desc">${isCalm ? '100g · 50 doses · 4 plantes synergiques' : '100g · 50 doses · 5 actifs premium'}</div>
+            <div class="price-name">${isCalm ? 'CALM — Bouteille de 200 gélules' : 'VITAL — Bouteille de 200 gélules'}</div>
+            <div class="price-desc">${isCalm ? '4 gélules/jour · 50 jours · 4 plantes synergiques' : '4 gélules/jour · 50 jours · 5 actifs premium'}</div>
             <div><span class="price-amount">${price} FCFA</span></div>
-            <div class="price-period">${isCalm ? 'Cure recommandée : 6 semaines' : 'Cure recommandée : 45 jours (1 boîte)'}</div>
+            <div class="price-period">${isCalm ? 'Cure recommandée : 6 semaines minimum' : 'Cure : 50 jours (1 bouteille)'}</div>
             <button class="cta-button" onclick="orderViaWhatsApp('${product}')">Commander via WhatsApp</button>
         </div>
         <div class="price-card">
             <div class="price-name">Pack Duo CALM + VITAL</div>
             <div class="price-desc">Sérénité + Vitalité complètes</div>
-            <div><span class="price-amount">24 900 FCFA</span><span class="price-original">27 800 FCFA</span></div>
-            <div class="price-period">Économisez 2 900 FCFA</div>
+            <div><span class="price-amount">${fcfa(PRICES.DUO)} FCFA</span><span class="price-original">${fcfa(DUO_FULL)} FCFA</span></div>
+            <div class="price-period">Économisez ${fcfa(DUO_FULL - PRICES.DUO)} FCFA</div>
             <button class="cta-button" onclick="orderViaWhatsApp('DUO')">Commander le Pack</button>
         </div>
     `;
 }
 
+/* ========== PRÉCAUTIONS (mentions de sécurité) ========== */
+function populatePrecautions(product) {
+    const note = document.getElementById('cinetique-note');
+    if (!note) return;
+    const html = product === 'CALM'
+        ? '<p>⚠️ <strong>Précautions CALM :</strong> Ne pas utiliser si vous prenez des médicaments suivants : agents anticancéreux, anticoagulants, antidépresseurs (ISRS), contraceptifs oraux, cyclosporine, digoxine, médicaments anti-VIH. Consultez votre médecin avant usage si vous prenez d\'autres médicaments. Éviter l\'exposition prolongée au soleil (UV). Déconseillé pendant la grossesse et l\'allaitement. Éviter la prise au coucher. Complément alimentaire — ne se substitue pas à un traitement médical.</p>'
+        : '<p>⚠️ <strong>Précautions VITAL :</strong> Réservé aux adultes (18 ans et +). Déconseillé pendant la grossesse et l\'allaitement. Consultez un professionnel de santé en cas de maladie systémique sévère, d\'hypertrophie bénigne de la prostate, d\'antécédents hépatiques, ou si vous prenez des antidépresseurs, anticoagulants, antidiabétiques ou anticonvulsivants. Alcool et sédatifs déconseillés. Éviter la prise le soir. Complément alimentaire — ne se substitue pas à un traitement médical.</p>';
+    note.insertAdjacentHTML('beforeend', html);
+}
+
 /* ========== ORDER VIA WHATSAPP ========== */
+function waOrderUrl(product, bulk) {
+    const label = { CALM: 'SAKINA VITA CALM', VITAL: 'SAKINA VITA VITAL', DUO: 'le Pack Duo SAKINA VITA (CALM + VITAL)' }[product] || 'SAKINA VITA';
+    const price = PRICES[product] ? ` (${fcfa(PRICES[product])} FCFA l\'unité)` : '';
+    const msg = bulk
+        ? `Bonjour, je souhaite une commande en gros / pour revente de ${label}. Quantité souhaitée : `
+        : `Bonjour, je souhaite commander ${label}${price}. Quantité : `;
+    return `https://wa.me/${WA_ORDER}?text=${encodeURIComponent(msg)}`;
+}
+
 function orderViaWhatsApp(product) {
-    const messages = {
-        CALM: 'Bonjour Mouhamed, je souhaite commander une boîte SAKINA VITA CALM (12 900 FCFA). Merci !',
-        VITAL: 'Bonjour Mouhamed, je souhaite commander une boîte SAKINA VITA VITAL (14 900 FCFA). Merci !',
-        DUO: 'Bonjour Mouhamed, je souhaite commander le Pack Duo CALM + VITAL (24 900 FCFA). Merci !',
-    };
-    const msg = encodeURIComponent(messages[product] || messages.VITAL);
-    window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+    window.open(waOrderUrl(product, false), '_blank');
+}
+
+/* Barre fixe « Commander maintenant » (pages produit, accessible depuis le QR code) */
+function renderOrderBar(product) {
+    if (document.getElementById('order-bar')) return;
+    const isCalm = product === 'CALM';
+    const bar = document.createElement('div');
+    bar.id = 'order-bar';
+    bar.className = 'order-bar';
+    bar.innerHTML = `
+        <div class="order-bar-info">
+            <strong>SAKINA VITA ${isCalm ? 'CALM' : 'VITAL'}</strong>
+            <span>${fcfa(PRICES[product])} FCFA · 200 gélules</span>
+        </div>
+        <a class="order-bar-btn" href="${waOrderUrl(product, false)}" target="_blank" rel="noopener">Commander maintenant</a>`;
+    document.body.appendChild(bar);
+
+    const bulk = document.createElement('p');
+    bulk.className = 'bulk-note';
+    bulk.innerHTML = `Commande en gros, pharmacie ou revendeur ? <a href="${waOrderUrl(product, true)}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>`;
+    document.querySelector('#order-section .payment-methods')?.insertAdjacentElement('beforebegin', bulk);
 }
 
 /* ========== TESTIMONIALS ========== */
